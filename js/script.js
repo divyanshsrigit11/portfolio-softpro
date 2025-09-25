@@ -1,24 +1,24 @@
 // Get the button
-        let scrollTopBtn = document.getElementById("scrollTopBtn");
+let scrollTopBtn = document.getElementById("scrollTopBtn");
 
-        // When the user scrolls down 300px from the top of the document, show the button
-        window.onscroll = function() {
-            scrollFunction()
-        };
+// When the user scrolls down 300px from the top of the document, show the button
+window.onscroll = function() {
+    scrollFunction()
+};
 
-        function scrollFunction() {
-            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                scrollTopBtn.classList.add("visible");
-            } else {
-                scrollTopBtn.classList.remove("visible");
-            }
-        }
+function scrollFunction() {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        scrollTopBtn.classList.add("visible");
+    } else {
+        scrollTopBtn.classList.remove("visible");
+    }
+}
 
-        // When the user clicks on the button, scroll to the top of the document
-        scrollTopBtn.addEventListener("click", function(e) {
-            e.preventDefault();
-            window.scrollTo({top: 0, behavior: 'smooth'});
-        });
+// When the user clicks on the button, scroll to the top of the document
+scrollTopBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+});
 
 // for active button on scroll
 document.addEventListener("DOMContentLoaded", function () {
@@ -62,3 +62,42 @@ function hireMe() {
     window.open('https://www.linkedin.com/in/divyansh-srivastava-34894b219/', '_blank');
   }, 1500);
 }
+
+
+// Blog
+const title = document.getElementById('title');
+const blogtext = document.getElementById('blogtext');
+const blogdata = document.getElementById('blogdata');
+
+function addBlog() {
+  let data = JSON.parse(localStorage.getItem("posts") || "[]");
+  data.push({
+    'title':title.value,
+    'blogtext':blogtext.value
+  });
+  localStorage.setItem("posts", JSON.stringify(data));
+  title.value = "";
+  blogtext.value = "";
+  window.alert("Blog Added Successfully");
+}
+
+function loadData() {
+  let data = JSON.parse(localStorage.getItem("posts") || "[]");
+  data.forEach(blog => {
+    blogdata.innerHTML += `
+                <div class="col-sm-4 mb-5">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">${blog.title}</h5>
+                            <p class="card-text">${blog.blogtext}</p>
+                            <a href="#" class="card-link btn btn-primary">Edit</a>
+                            <a href="#" class="card-link btn btn-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+  `;
+  });
+  
+}
+
+loadData();
