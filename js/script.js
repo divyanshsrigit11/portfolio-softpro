@@ -79,10 +79,16 @@ function addBlog() {
   title.value = "";
   blogtext.value = "";
   window.alert("Blog Added Successfully");
+  let modal = bootstrap.Modal.getInstance(document.getElementById(exampleModal));
+  modal.hide();
+  loadData();
 }
+
+
 
 function loadData() {
   let data = JSON.parse(localStorage.getItem("posts") || "[]");
+  blogdata.innerHTML="";
   data.forEach(blog => {
     blogdata.innerHTML += `
                 <div class="col-sm-4 mb-5">
@@ -90,8 +96,8 @@ function loadData() {
                         <div class="card-body">
                             <h5 class="card-title">${blog.title}</h5>
                             <p class="card-text">${blog.blogtext}</p>
-                            <a href="#" class="card-link btn btn-primary">Edit</a>
-                            <a href="#" class="card-link btn btn-danger">Delete</a>
+                            <a href="#edit" class="card-link btn btn-primary">Edit</a>
+                            <a href="#delete" class="card-link btn btn-danger">Delete</a>
                         </div>
                     </div>
                 </div>
